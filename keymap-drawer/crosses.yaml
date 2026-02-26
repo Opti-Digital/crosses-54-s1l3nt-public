@@ -1,0 +1,288 @@
+layout: {qmk_info_json: config/info.json, layout_name: gggw_crosses_54_layout}
+layers:
+  Base:
+    - - {t: '`', s: '$$mdi:keyboard-esc$$'}
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '5'
+      - '6'
+      - '7'
+      - '8'
+      - '9'
+      - '0'
+      - '-'
+    - [{t: '$$mdi:keyboard-tab$$', h: 'TAB'}, Q, W, E, R, T, Y, U, I, O, P, '$$mdi:backspace-outline$$']
+    - [{t: 'CTRL', h: '$$mdi:caps-lock$$' }, A, S, D, F, G, H, J, K, L, ;, '''']
+    - [{t: '$$mdi:apple-keyboard-shift$$', h: 'LSHIFT' }, Z, X, C, V, B, N, M, ',', ., /, '$$mdi:keyboard-esc$$']
+    - - {t: '$$mdi:apple-keyboard-control$$', h: Mouse, s: Sticky}
+      - Raise
+      - '$$mdi:keyboard-space$$'
+      - '$$mdi:keyboard-return$$'
+      - {t: 'CTRL', h: Lower, s: Funcs}
+      - {t: '$$mdi:apple-keyboard-command$$', h: 'ALT'}
+  Lower:
+    - - {t: '`', s: '$$mdi:keyboard-esc$$'}
+      - '1'
+      - '2'
+      - '3'
+      - '4'
+      - '5'
+      - '6'
+      - '7'
+      - '8'
+      - '9'
+      - '0'
+      - '-'
+    - - {t: '$$mdi:keyboard-tab$$', h: 'TAB'}
+      - '<'
+      - '>'
+      - '#'
+      - '%'
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - DEL
+      - '$$mdi:arrow-up-bold$$'
+      - HOME
+      - END
+      - '$$mdi:transfer$$'
+    - - '$$mdi:transfer$$'
+      - '@'
+      - '$'
+      - '!'
+      - '?'
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - '$$mdi:arrow-left-bold$$'
+      - '$$mdi:arrow-down-bold$$'
+      - '$$mdi:arrow-right-bold$$'
+      - INS
+      - '$$mdi:transfer$$'
+    - - {t: '$$mdi:apple-keyboard-shift$$', h: 'LSHIFT' }
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+    - - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+  Raise:
+    - - {t: '`', s: '$$mdi:keyboard-esc$$'}
+      - F1
+      - F2
+      - F3
+      - F4
+      - F5
+      - F6
+      - F7
+      - F8
+      - F9
+      - F10
+      - '-'
+    - - {t: '$$mdi:keyboard-tab$$', h: 'TAB'}
+      - DEL
+      - '$$mdi:arrow-up-bold$$'
+      - HOME
+      - END
+      - '$$mdi:transfer$$'
+      - '^'
+      - '&'
+      - '('
+      - ')'
+      - '*'
+      - '$$mdi:backspace-outline$$'
+    - - {t: 'CTRL', h: '$$mdi:caps-lock$$' }
+      - '$$mdi:arrow-left-bold$$'
+      - '$$mdi:arrow-down-bold$$'
+      - '$$mdi:arrow-right-bold$$'
+      - INS
+      - '$$mdi:transfer$$'
+      - '-'
+      - '='
+      - '['
+      - ']'
+      - '\'
+      - '`'
+    - - {t: '$$mdi:apple-keyboard-shift$$', h: 'LSHIFT' }
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - {t: '$$mdi:sun-wireless-outline$$', h: 'Raycast'}
+      - { t: '$$mdi:microsoft-windows-classic$$', h: 'LGUI' }
+      - '!'
+      - '+'
+      - '{'
+      - '}'
+      - '|'
+      - '~'
+    - - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+  Mouse:
+    - - {t: '$$mdi:bluetooth-settings$$', h: CLR_ALL}
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - { t: '$$mdi:arrow-left$$', h: 'Forward' }
+      - '$$mdi:transfer$$'
+      - { t: '$$mdi:arrow-right$$', h: 'Back' }
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - {t: '$$mdi:shield-lock-open-outline$$', h: 'Unlock'}
+    - - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - {t: '$$mdi:mouse-left-click-outline$$', h: 'LCLK'}
+      - {t: '$$mdi:mouse-scroll-wheel$$', h: 'MCLK'}
+      - {t: '$$mdi:mouse-right-click-outline$$', h: 'RCLK'}
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+    - - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - {t: '$$mdi:mouse-right-click-outline$$', h: 'RCLK'}
+      - {t: '$$mdi:mouse-scroll-wheel$$', h: 'MCLK'}
+      - {t: '$$mdi:mouse-left-click-outline$$', h: 'LCLK'}
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+    - - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - { t: '$$mdi:arrow-left$$', h: 'Back' }
+      - '$$mdi:transfer$$'
+      - { t: '$$mdi:arrow-right$$', h: 'Forward' }
+      - Sticky
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - {t: '$$mdi:restart$$', h: 'Reset'}
+    - - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+  Sticky:
+    - - {t: '$$mdi:bluetooth-settings$$', h: CLR_ALL}
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - {t: '$$mdi:arrow-left$$', h: 'Back'}
+      - '$$mdi:transfer$$'
+      - {t: '$$mdi:arrow-right$$', h: 'Forward'}
+      - { t: '$$mdi:arrow-left$$', h: 'Forward' }
+      - '$$mdi:transfer$$'
+      - { t: '$$mdi:arrow-right$$', h: 'Back' }
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - {t: '$$mdi:shield-lock-open-outline$$', h: 'Unlock'}
+    - - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - {t: '$$mdi:mouse-right-click-outline$$', h: 'RCLK'}
+      - {t: '$$mdi:mouse-scroll-wheel$$', h: 'MCLK'}
+      - {t: '$$mdi:mouse-left-click-outline$$', h: 'LCLK'}
+      - {t: '$$mdi:mouse-left-click-outline$$', h: 'LCLK'}
+      - {t: '$$mdi:mouse-scroll-wheel$$', h: 'MCLK'}
+      - {t: '$$mdi:mouse-right-click-outline$$', h: 'RCLK'}
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+    - - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - {t: '$$mdi:mouse-right-click-outline$$', h: 'RCLK'}
+      - {t: '$$mdi:mouse-scroll-wheel$$', h: 'MCLK'}
+      - {t: '$$mdi:mouse-left-click-outline$$', h: 'LCLK'}
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+    - - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - {t: '$$mdi:arrow-left$$', h: 'Back'}
+      - '$$mdi:transfer$$'
+      - {t: '$$mdi:arrow-right$$', h: 'Forward'}
+      - Mouse
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - {t: '$$mdi:restart$$', h: 'Reset'}
+    - - Base
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+  Funcs:
+    - [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12]
+    - - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - DEL
+      - '$$mdi:arrow-up-bold$$'
+      - HOME
+      - END
+      - '$$mdi:transfer$$'
+    - - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - { t: "$$mdi:content-cut$$", h: "Cut"}
+      - { t: "$$mdi:content-copy$$", h: "Copy"}
+      - { t: "$$mdi:content-paste$$", h: "Paste"}
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - '$$mdi:arrow-left-bold$$'
+      - '$$mdi:arrow-down-bold$$'
+      - '$$mdi:arrow-right-bold$$'
+      - INS
+      - '$$mdi:transfer$$'
+    - - '$$mdi:transfer$$'
+      - '$$mdi:volume-high$$'
+      - '$$mdi:volume-minus$$'
+      - '$$mdi:volume-variant-off$$'
+      - {t: '$$mdi:sun-wireless-outline$$', h: 'Raycast'}
+      - '$$mdi:transfer$$'
+      - { t: '$$mdi:bluetooth-settings$$', h: 'CLR' }
+      - { t: '$$mdi:bluetooth-settings$$', h: '0' }
+      - { t: '$$mdi:bluetooth-settings$$', h: '1' }
+      - { t: '$$mdi:bluetooth-settings$$', h: '2' }
+      - { t: '$$mdi:bluetooth-settings$$', h: '3' }
+      - { t: '$$mdi:bluetooth-settings$$', h: '4' }
+    - - Base
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'
+      - '$$mdi:transfer$$'

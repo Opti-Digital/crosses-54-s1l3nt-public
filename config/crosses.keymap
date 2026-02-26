@@ -1,0 +1,78 @@
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/bt.h>
+#include <dt-bindings/zmk/keys.h>
+#include <dt-bindings/zmk/pointing.h>
+#include "custom_behaviours.dtsi"
+
+/ {
+    chosen { zmk,physical-layout = &gggw_crosses_54_layout; };
+
+    keymap {
+        compatible = "zmk,keymap";
+        default_layer {
+            display-name = "Base";
+            bindings = <
+                &grave_or_esc  &kp N1 &kp N2 &kp N3 &kp N4 &kp N5   &kp N6 &kp N7  &kp N8     &kp N9   &kp N0    &kp MINUS
+                &kp TAB   &kp Q  &kp W  &kp E  &kp R  &kp T    &kp Y &kp U  &kp I     &kp O   &kp P    &kp BSPC
+                &td_ctrl_caps    &kp A  &kp S  &kp D  &kp F  &kp G    &kp H &kp J  &kp K     &kp L   &kp SEMI &kp SQT
+                &kp LSHIFT  &kp Z  &kp X  &kp C  &kp V  &kp B    &kp N &kp M  &kp COMMA &kp DOT &kp FSLH &kp ESC
+                            &ht_mouse_thumb 3 0  &mo 2 &kp SPACE   &kp RET &ht_mouse_funcs_key 1 0 &kp_sk LEFT_ALT LEFT_COMMAND
+            >;
+        };
+
+        lower_layer {
+            display-name = "Lower";
+            bindings = <
+                &grave_or_esc  &kp N1 &kp N2 &kp N3 &kp N4 &kp N5     &kp N6  &kp N7  &kp N8   &kp N9   &kp N0    &kp MINUS
+                &kp TAB    &kp LESS_THAN   &kp GREATER_THAN   &kp HASH  &kp PERCENT   &trans      &trans   &kp DEL   &kp UP &kp HOME  &kp END &trans
+                &trans  &kp AT  &kp DOLLAR  &kp EXCL  &kp QUESTION  &trans    &trans &kp LEFT &kp DOWN &kp RIGHT &kp INS &trans
+                &kp LSHIFT  &trans       &trans       &trans       &trans       &trans         &trans   &trans   &trans &trans    &trans &trans
+                                &trans     &trans     &trans  &trans  &trans  &trans
+            >;
+        };
+
+        raise_layer {
+            display-name = "Raise";
+            bindings = <
+                &grave_or_esc  &kp F1 &kp F2 &kp F3 &kp F4 &kp F5   &kp F6 &kp F7  &kp F8     &kp F9   &kp F10    &kp MINUS
+                &kp TAB  &kp DEL &kp UP &kp HOME &kp END &trans   &kp CARET &kp AMPS  &kp LPAR  &kp RPAR &kp ASTERISK &kp BSPC
+                &td_ctrl_caps    &kp LEFT   &kp DOWN &kp RIGHT   &kp INS   &trans      &kp MINUS &kp EQUAL &kp LBKT        &kp RBKT &kp BSLH &kp GRAVE
+                &kp LSHIFT  &trans   &trans &trans   &raycast   &kp LGUI      &kp EXCL  &kp PLUS  &kp LBRC   &kp RBRC &kp PIPE &kp TILDE
+                                &trans     &trans     &trans  &trans  &trans  &trans
+            >;
+        };
+
+        mouse_layer {
+            display-name = "Mouse";
+            bindings = <
+                &bt BT_CLR_ALL &trans  &trans  &trans  &trans  &trans  &mkp MB5  &trans  &mkp MB4  &trans  &trans &studio_unlock
+                &trans &trans  &trans     &trans     &trans  &trans     &mkp LCLK  &mkp MCLK  &mkp RCLK  &trans  &trans  &trans
+                &trans &trans  &mkp RCLK  &mkp MCLK  &mkp LCLK  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans &trans  &mkp MB4   &trans     &mkp MB5   &to 4   &trans  &trans  &trans  &trans  &trans &sys_reset
+                                &trans     &trans     &trans  &trans  &trans  &trans
+            >;
+        };
+
+        sticky_mouse_layer {
+            display-name = "Sticky";
+            bindings = <
+                &bt BT_CLR_ALL &trans  &trans  &mkp MB4  &trans  &mkp MB5  &mkp MB5  &trans  &mkp MB4  &trans  &trans &studio_unlock
+                &trans &trans  &trans &mkp RCLK  &mkp MCLK  &mkp LCLK   &mkp LCLK  &mkp MCLK  &mkp RCLK  &trans  &trans  &trans
+                &trans &trans  &mkp RCLK  &mkp MCLK  &mkp LCLK  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans &trans  &mkp MB4   &trans   &mkp MB5     &to 3   &trans  &trans  &trans  &trans  &trans &sys_reset
+                                &to 0     &trans     &trans  &trans  &trans  &trans
+            >;
+        };
+
+        funcs_layer {
+            display-name = "Funcs";
+            bindings = <
+                &kp F1  &kp F2 &kp F3 &kp F4 &kp F5 &kp F6   &kp F7 &kp F8  &kp F9     &kp F10   &kp F11    &kp F12
+                &trans  &trans       &trans       &trans       &trans       &trans     &trans  &kp DEL   &kp UP  &kp HOME  &kp END  &trans
+                &trans  &trans       &cut         &copy        &paste       &trans     &trans  &kp LEFT  &kp DOWN  &kp RIGHT  &kp INS  &trans
+                &trans  &kp K_VOL_UP     &kp K_VOL_DN   &kp K_MUTE   &raycast     &trans     &bt BT_CLR &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4
+                                &to 0     &trans     &trans  &trans  &trans  &trans
+            >;
+        };
+    };
+};

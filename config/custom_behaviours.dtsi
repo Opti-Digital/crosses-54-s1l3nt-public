@@ -1,0 +1,217 @@
+/ {
+    behaviors {
+        /* Note: 250ms seems to be the 'sweet spot' for my usage */
+        /* Generic Hold Tap Handler - Processes 2 Keys into a tap hold */
+        ht: ht {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "hold-preferred";
+            tapping-term-ms = <250>;
+
+            bindings = <&kp &kp>;
+        };
+
+        /* Generic Hold + Sticky Tap Handler */
+        kp_sk: kp_sk {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <250>;
+            flavor = "tap-preferred";
+
+            /* Tap = Sticky Key, Hold = Key Press */
+            bindings = <&kp &sk>;
+        };
+
+        /* Grave or Esc When Modifier Held */
+         grave_or_esc: grave_or_esc {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp GRAVE>, <&kp ESC>;
+            mods = <MOD_LSFT>;
+        };
+
+        /* Tap once = GUI, tap twice = go to sticky mouse layer (4) */
+        td_key_or_mouse: td_key_or_mouse {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <300>;
+
+            bindings = <&sk LEFT_CONTROL>, <&to 4>;
+        };
+
+        /* MacOS - Tap once = Command, tap twice = go to sticky mouse layer (4) */
+        td_key_or_mouse_mac: td_key_or_mouse_mac {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <300>;
+
+            bindings = <&sk LEFT_COMMAND>, <&to 4>;
+        };
+
+        /* Hold = momentary mouse layer (3). Tap uses the tap-dance above (td_key_or_mouse) */
+        ht_mouse_thumb: ht_mouse_thumb {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>; /* Takes the layer number for &mo */
+            flavor = "hold-preferred";
+            tapping-term-ms = <250>;
+
+            /* Layer used is passed in for &mo when calling ht_mouse_thumb */
+            bindings = <&mo &td_key_or_mouse>;
+        };
+
+        /* MacOS - Hold = momentary mouse layer (3). Tap uses the tap-dance above (td_key_or_mouse_mac) */
+        ht_mouse_thumb_mac: ht_mouse_thumb_mac {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>; /* Takes the layer number for &mo */
+            flavor = "hold-preferred";
+            tapping-term-ms = <250>;
+
+            /* Layer used is passed in for &mo when calling ht_mouse_thumb_mac */
+            bindings = <&mo &td_key_or_mouse_mac>;
+        };
+
+        /* Tap once = Sticky LCTRL, tap twice = Sticky Funcs layer (5) */
+        td_key_or_funcs: td_key_or_funcs {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <300>;
+
+            bindings = <&sk LEFT_CONTROL>, <&sl_long 5>;
+        };
+
+        /* MacOS - Tap once = Sticky LEFT_COMMAND, tap twice = Sticky Funcs layer (5) */
+        td_key_or_funcs_mac: td_key_or_funcs_mac {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <300>;
+
+            bindings = <&sk LEFT_COMMAND>, <&sl_long 5>;
+        };
+
+        /* Hold = momentary Mouse layer (3). Tap uses the tap-dance above (td_key_or_funcs) */
+        ht_mouse_funcs_key: ht_mouse_funcs_key {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>; /* Takes the layer number for &mo */
+            flavor = "hold-preferred";
+            tapping-term-ms = <250>;
+
+            /* Layer used is passed in for &mo when calling td_key_or_funcs */
+            bindings = <&mo &td_key_or_funcs>;
+        };
+
+        /* MacOS - Hold = momentary Mouse layer (3). Tap uses the tap-dance above (td_key_or_funcs) */
+        ht_mouse_funcs_key_mac: ht_mouse_funcs_key_mac {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>; /* Takes the layer number for &mo */
+            flavor = "hold-preferred";
+            tapping-term-ms = <250>;
+
+            /* Layer used is passed in for &mo when calling td_key_or_funcs_mac */
+            bindings = <&mo &td_key_or_funcs_mac>;
+        };
+
+        /* Ctrl or Caps Lock Tap Dance */
+        td_ctrl_caps: td_ctrl_caps {
+          compatible = "zmk,behavior-tap-dance";
+          #binding-cells = <0>;
+          tapping-term-ms = <300>;
+
+          /* Tap = LCTRL, Double Tap = CAPS */
+          bindings = <&kp LCTRL>, <&kp CAPS>;
+        };
+
+        /* Command or Caps Lock Tap Dance */
+        td_command_caps: td_command_caps {
+          compatible = "zmk,behavior-tap-dance";
+          #binding-cells = <0>;
+          tapping-term-ms = <300>;
+
+          /* Tap = LEFT_COMMAND, Double Tap = CAPS */
+          bindings = <&kp LEFT_COMMAND>, <&kp CAPS>;
+        };
+
+        /* Macro - Alt/Option + Space - Launch Raycast */
+        raycast: raycast {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <
+                &macro_press   &kp LEFT_ALT
+                &macro_tap     &kp SPACE
+                &macro_release &kp LEFT_ALT
+            >;
+        };
+
+        /* Macro - Ctrl/Command + C - Copy */
+        copy: copy {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <
+                &macro_press   &kp LEFT_CONTROL
+                &macro_tap     &kp C
+                &macro_release &kp LEFT_CONTROL
+            >;
+        };
+
+        copy_mac: copy_mac {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <
+                &macro_press   &kp LEFT_COMMAND
+                &macro_tap     &kp C
+                &macro_release &kp LEFT_COMMAND
+            >;
+        };
+
+        /* Macro - Ctrl/Command + X - Cut */
+        cut: cut {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <
+                &macro_press   &kp LEFT_CONTROL
+                &macro_tap     &kp X
+                &macro_release &kp LEFT_CONTROL
+            >;
+        };
+
+        cut_mac: cut_mac {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <
+                &macro_press   &kp LEFT_COMMAND
+                &macro_tap     &kp X
+                &macro_release &kp LEFT_COMMAND
+            >;
+        };
+
+        /* Macro - Ctrl/Command + V - Paste */
+        paste: paste {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <
+                &macro_press   &kp LEFT_CONTROL
+                &macro_tap     &kp V
+                &macro_release &kp LEFT_CONTROL
+            >;
+        };
+
+        paste_mac: paste_mac {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <
+                &macro_press   &kp LEFT_COMMAND
+                &macro_tap     &kp V
+                &macro_release &kp LEFT_COMMAND
+            >;
+        };
+
+        sl_long: sl_long {
+            compatible = "zmk,behavior-sticky-key";
+            #binding-cells = <1>;
+            release-after-ms = <2000>;
+            quick-release; /* Release on next tap otherwise wait release-after-ms */
+
+            bindings = <&sl>;
+        };
+
+    };
+};

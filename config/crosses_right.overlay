@@ -1,0 +1,20 @@
+&trackball_peripheral_listener {
+  status = "okay";
+
+  /* Force Pointer on Mouse Sticky Layer (4) */
+  sticky_mouse_layer {
+    layers = <4>;
+    input-processors = <&zip_ble_report_rate_limit>;
+  };
+
+  /* Scroll on Specified Layers
+   * Note: New layers need to be added manually
+   */
+  scroll_layers {
+    layers = <0 1 2 3>;
+    input-processors =
+      <&zip_xy_to_scroll_mapper>,
+      <&zip_scroll_scaler 1 4>,
+      <&zip_ble_report_rate_limit>;
+  };
+};
